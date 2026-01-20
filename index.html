@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+</head>
+
+<body>
+    <div class="sideBar p1">
+        <!-- <img src="hamburger.svg" alt=""> -->
+        <h3 class="menuLogo">MENU</h3>
+        <div class="menu">
+            <div class="home flex p2">
+                <img src="assets/explore.svg" alt="home">
+                <p>Home</p>
+            </div>
+            <div class="favourite flex p2">
+                <img src="assets/favourite.svg" alt="favourite">
+                <p>Favourite</p>
+            </div>
+        </div>
+        <div class="division"></div>
+        <h3>PLAYLIST</h3>
+        <div class="playlists">
+            <div class="home flex p2">
+                <img src="assets/circlePlay.svg" alt="playlist">
+                <p>Hindi Old</p>
+            </div>
+            <div class="favourite flex p2">
+                <img src="assets/circlePlay.svg" alt="playlist">
+                <p>English Vibes</p>
+            </div>
+        </div>
+    </div>
+    <div class="mainScreen">
+        <div class="header p1">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="logo">
+                <h2>MusicX</h2>
+            </div>
+            <!-- <div class="search">
+                <form action="#">
+                    <input type="search" name="search" id="search" class="pointer">
+                    <button type="submit" class="pointer">Search</button>
+                </form>
+            </div> -->
+            <div class="contact">
+                <button class="signup">SignUp</button>
+                <button class="login">Login</button>
+            </div>
+        </div>
+        <div class="body">
+            <div class="m1 br1 p1 left">
+                <h2 class="containerHeading">Songs List</h2>
+                <div class="container p2">
+                </div>
+            </div>
+            <div class="m1 br1 right">
+                <div class="songContainer m1 p1">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <script src="script.js"></script> -->
+    <script type="module" src="script.js"></script>
+    <!-- <script>
+        document.querySelector("#volume").addEventListener("click", () => {
+            let volume = document.querySelector("#volume");
+            console.log(volume.value)
+        })
+     </script> -->
+</body>
+
+</html>

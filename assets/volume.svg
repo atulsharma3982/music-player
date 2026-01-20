@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" 
+        width="24" height="24" viewBox="0 0 24 24"
+        stroke="#ffeddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Speaker body (filled) -->
+    <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#ffeddb"/>
+
+    <!-- Sound waves -->
+    <path d="M15 9A3 3 0 0 1 15 15" fill="none"/>
+    <path d="M19 7A7 7 0 0 1 19 17" fill="none"/>
+
+</svg>
+

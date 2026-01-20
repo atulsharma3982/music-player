@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root{
+    --accentColor : #ffeddb;
+    --bgColor : #292d50;
+    --division : #565656;
+    --mainBgColor: #191b28;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body{
+    background-color: var(--bgColor);
+    color: var(--accentColor);
+    display: flex;
+}
+
+.sideBar{
+    width: 20vw;
+    height: 100vh;
+    background-color: var(--mainBgColor);
+    border-right: 1px solid var(--division);
+    position: absolute;
+    left: 0;
+    transition: all 200ms;
+}
+.sideBar .division{
+    width: 100%;
+    /* margin: auto; */
+    margin: 16px 0;
+    border: 1px solid var(--division);
+}
+
+.sideBar h3{
+    margin: 8px 0;
+}
+
+.sideBar p{
+    font-size: 18px;
+}
+
+.menu .favourite{
+    cursor: pointer;
+}
+
+.mainScreen{
+    width: 79vw;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    transition: all 200ms;
+}
+
+.body{
+    display: flex;
+}
+
+.header{
+    background-color: var(--mainBgColor);
+    width: 100%;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    /* margin: 0 16px; */
+}
+
+.logo{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: "Noto Serif",sans-serif;
+    height: 50px;
+}
+
+.logo > img{
+    width: 30px;
+}
+
+.signup{
+    width: 78px;
+    height: 38px;
+    background: none;
+    padding: 10px;
+    color: var(--accentColor);
+    border: 2px solid var(--accentColor);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.login{
+    width: 78px;
+    height: 38px;
+    border: 2px solid var(--accentColor);
+    background: var(--accentColor);
+    padding: 10px;
+    color: var(--bgColor);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.left{
+    background-color: var(--mainBgColor);
+    width: 60vw;
+    width: calc(100% - 340px);
+    height: calc(100vh - 90px);
+    margin-right: 0;
+}
+
+.containerHeading{
+    padding: 10px 0;
+}
+
+.container{
+    height: 90%;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.card{
+    width: 100%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    transition: all 500ms;
+}
+
+.card .song{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 45%;
+}
+.card .song p:first-child,.info p:first-child{
+    font-weight: 600;
+}
+
+.card .song .title{
+    flex: 1;              /* take remaining space */
+    min-width: 0;         /* REQUIRED for ellipsis in flexbox */
+}
+
+.title p,.info p{
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card:hover{
+    background-color: #25283b;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.right{
+    background-color: var(--mainBgColor);
+    width: 310px;
+    height: calc(100vh - 90px);
+    
+}
+
+.currentSong{
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.info{
+    width: 100%;
+    padding: 0 8px;
+}
+
+.volume{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.volume input{
+    height:4px;
+}
+
+#volume{
+    appearance:none;
+    height:4px;
+    border-radius:10px;
+    background:#ddd;
+}
+
+/* Chrome / Edge / Safari */
+#volume::-webkit-slider-thumb{
+    appearance:none;
+    width:12px;
+    height:12px;
+    transition: all 200ms;
+    border-radius:50%;
+    background:#6366f1;
+    border:1px solid #fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.2);
+    cursor:pointer;
+}
+
+
+.seekBar{
+    width: 100%;
+    margin: 0px auto;
+    height: 4px;
+    /* border: 2px solid var(--accentColor); */
+    background-color: var(--accentColor);
+    border-radius: 8px;
+    position: relative;
+}
+
+.seekBar .circle{
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accentColor);
+    transform: translateY(-35%);
+    left: 0%;
+    transition: all 200ms;
+}
+
+.songTime{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.controls{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--division);
+    border-radius: 4px;
+}
+
+.controls img{
+    cursor: pointer;
+}

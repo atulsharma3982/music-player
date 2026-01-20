@@ -1,0 +1,33 @@
+.border{
+    border: 2px solid red;
+}
+
+.m1{
+    margin: 8px;
+}
+
+.br1{
+    border-radius: 8px;
+}
+
+.p1{
+    padding: 16px;
+}
+
+.p2{
+    padding: 8px;
+}
+
+.pointer{
+    cursor: pointer;
+}
+
+.icon{
+    width: 24px;
+    filter: invert(1);
+}
+
+.flex{
+    display: flex;
+    gap: 8px;
+}
