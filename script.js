@@ -1,17 +1,154 @@
-let allSongs = ['http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CAbdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CArz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CDekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CDooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CGigi%20Perez%20-%20Sailor%20Song.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CI%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5Cline%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CMan%20Chala%20-%20Saahel.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CParo%20UNPLG\'d%20-%20Aditya%20Rikhari.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CRatiyaan%20-%20Hansika%20Pareek.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CTere%20Binaa%20-%20Mustafa%20Zahid.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CThose%20Eyes%20-%20New%20West.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CUnko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3'
-,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5Cuntil%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3']
+
+let playlists = {
+    "allSongs": [
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
+            "songName": "I Think They Call This Love (Cover)",
+            "author": "Matthew Ifield"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
+            "songName": "Paro UNPLG'd",
+            "author": "Aditya Rikhari"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Gigi%20Perez%20-%20Sailor%20Song.mp3",
+            "songName": "Gigi Perez",
+            "author": "Sailor Song"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
+            "songName": "line without a hook by ricky montgomery cover",
+            "author": "Sam Beniwick"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Man%20Chala%20-%20Saahel.mp3",
+            "songName": "Man Chala",
+            "author": "Saahel"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Those%20Eyes%20-%20New%20West.mp3",
+            "songName": "Those Eyes",
+            "author": "New West"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
+            "songName": "Tere Binaa",
+            "author": "Mustafa Zahid"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Ratiyaan%20-%20Hansika%20Pareek.mp3",
+            "songName": "Ratiyaan",
+            "author": "Hansika Pareek"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
+            "songName": "until i found you cover",
+            "author": "Sam Beniwick"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
+            "songName": "Unko Bhi Humse Mohobat Ho (Cover)",
+            "author": "Mausqui"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
+            "songName": "Abdul Hannan & Rovalio",
+            "author": "Iraaday"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
+            "songName": "Arz Kiya Hai",
+            "author": "Anuv Jain"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "songName": "Dekha hi nahi (cover)",
+            "author": "Niriksha Sahu"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/All%20Songs/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "songName": "Dooron dooron (cover)",
+            "author": "Niriksha Sahu"
+        }
+    ],
+    "English": [
+        {
+            "url": "http://127.0.0.1:3000/songs/English/Gigi%20Perez%20-%20Sailor%20Song.mp3",
+            "songName": "Gigi Perez",
+            "author": "Sailor Song"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/English/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
+            "songName": "I Think They Call This Love (Cover)",
+            "author": "Matthew Ifield"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/English/Those%20Eyes%20-%20New%20West.mp3",
+            "songName": "Those Eyes",
+            "author": "New West"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/English/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
+            "songName": "until i found you cover",
+            "author": "Sam Beniwick"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/English/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
+            "songName": "line without a hook by ricky montgomery cover",
+            "author": "Sam Beniwick"
+        }
+    ],
+    "Hindi": [
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
+            "songName": "Arz Kiya Hai",
+            "author": "Anuv Jain"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
+            "songName": "Abdul Hannan & Rovalio",
+            "author": "Iraaday"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "songName": "Dekha hi nahi (cover)",
+            "author": "Niriksha Sahu"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "songName": "Dooron dooron (cover)",
+            "author": "Niriksha Sahu"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
+            "songName": "Paro UNPLG'd",
+            "author": "Aditya Rikhari"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Man%20Chala%20-%20Saahel.mp3",
+            "songName": "Man Chala",
+            "author": "Saahel"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Ratiyaan%20-%20Hansika%20Pareek.mp3",
+            "songName": "Ratiyaan",
+            "author": "Hansika Pareek"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
+            "songName": "Unko Bhi Humse Mohobat Ho (Cover)",
+            "author": "Mausqui"
+        },
+        {
+            "url": "http://127.0.0.1:3000/songs/Hindi/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
+            "songName": "Tere Binaa",
+            "author": "Mustafa Zahid"
+        }
+    ]
+}
+
+
 let currentSong = {
     url: [],
     title: [],
@@ -22,28 +159,28 @@ let oldVolume;
 let count;
 // //Get all the song names of a folder in an array
 // async function getSongs(folder) {
-//     let a = await fetch(`/songs/${folder}`);
-//     let response = await a.text();
-//     let div = document.createElement("div");
-//     div.innerHTML = response;
-//     // let songs = [];
-//     let anchors = div.getElementsByTagName("a");
-//     for (let index = 0; index < anchors.length; index++) {
-//         const song = anchors[index].href;
-//         if (song.endsWith(".mp3")) {
-//             console.log(song)
-//             // songs.push(song);
-//             // songs.push(decodeURI(song).split(`${folder}\\`)[1]);
-//             currentSong.url.push(song);
-//             currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
-//         }
-//     }
-//     // for (const song of allSongs) {
-//     //     currentSong.url.push(song);
-//     //     currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
-//     // }
-//     console.log(currentSong.url[0])
-//     // return songs;
+    // let a = await fetch(`/songs/${folder}`);
+    // let response = await a.text();
+    // let div = document.createElement("div");
+    // div.innerHTML = response;
+    // // let songs = [];
+    // let anchors = div.getElementsByTagName("a");
+    // for (let index = 0; index < anchors.length; index++) {
+    //     const song = anchors[index].href;
+    //     if (song.endsWith(".mp3")) {
+    //         console.log(song)
+    //         // songs.push(song);
+    //         // songs.push(decodeURI(song).split(`${folder}\\`)[1]);
+    //         currentSong.url.push(song);
+    //         currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
+    //     }
+    // }
+    // // for (const song of allSongs) {
+    // //     currentSong.url.push(song);
+    // //     currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
+    // // }
+    // console.log(currentSong.url[0])
+    // // return songs;
 // }
 
 //create new song Audio
@@ -108,14 +245,14 @@ function convertToMinutesFromSeconds(seconds) {
 //Load songs of a playlist
 async function loadSongsOfPlaylist(folder) {
     count = 0;
-    await getSongs(folder);
+    // await getSongs(folder);
     let container = document.querySelector(".container");
     if (!(container.innerHTML === "")) {
         container.innerHTML = "";
     }
     if (container.innerHTML === "") {
-        for (let i = 0; i < currentSong.url.length;i++) {
-            let Song = new Audio(currentSong.url[i]);
+        for (let i = 0; i < playlists[folder].length;i++) {
+            let Song = new Audio(playlists[folder][i].url);
             let duration;
             Song.addEventListener("loadedmetadata", () => {
                 duration = Song.duration;
@@ -128,10 +265,10 @@ async function loadSongsOfPlaylist(folder) {
                         </div>
                         <div class="title">
                         <p>
-                        ${currentSong.title[i].split("-")[0]}
+                        ${playlists[folder][i].songName}
                         </p>
                         <p>
-                            ${currentSong.title[i].split("-")[1].replace(".mp3", "")}
+                            ${playlists[folder][i].author}
                         </p>
                         </div>
                     </div>
@@ -278,12 +415,15 @@ async function loadSong(card) {
 
 //main
 async function main(params) {
-    await loadPlaylists();
+    // await loadPlaylists();
 
     //add event listener to playlists to load the songs
     document.querySelector(".playlists").addEventListener("click", (e) => {
+        // console.log(e.target)
         if (e.target.tagName === "P") {
-            loadSongsOfPlaylist(e.target.textContent);
+            console.log(e.target)
+            console.log(e.target.dataset.playlistname);
+            loadSongsOfPlaylist(e.target.dataset.playlistname);
         }
     })
 
