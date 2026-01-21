@@ -1,31 +1,57 @@
-
-let currentSong;
+let allSongs = ['http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CAbdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CArz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CDekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CDooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CGigi%20Perez%20-%20Sailor%20Song.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CI%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5Cline%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CMan%20Chala%20-%20Saahel.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CParo%20UNPLG\'d%20-%20Aditya%20Rikhari.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CRatiyaan%20-%20Hansika%20Pareek.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CTere%20Binaa%20-%20Mustafa%20Zahid.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CThose%20Eyes%20-%20New%20West.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5CUnko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3'
+,'http://127.0.0.1:3000/%5Csongs%5CAll%20Songs%5Cuntil%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3']
+let currentSong = {
+    url: [],
+    title: [],
+    song:-1
+};
 let autoPlay = false;
 let oldVolume;
 let count;
-//Get all the song names of a folder in an array
-async function getSongs(folder) {
-    let a = await fetch(`http://127.0.0.1:3000/songs/${folder}`);
-    let response = await a.text();
-    let div = document.createElement("div");
-    div.innerHTML = response;
-    let songs = [];
-    let anchors = div.getElementsByTagName("a");
-    for (let index = 0; index < anchors.length; index++) {
-        const song = anchors[index].href;
-        if (song.endsWith(".mp3")) {
-            songs.push(decodeURI(song).split(`${folder}\\`)[1]);
-        }
-    }
-    return songs;
-}
+// //Get all the song names of a folder in an array
+// async function getSongs(folder) {
+//     let a = await fetch(`/songs/${folder}`);
+//     let response = await a.text();
+//     let div = document.createElement("div");
+//     div.innerHTML = response;
+//     // let songs = [];
+//     let anchors = div.getElementsByTagName("a");
+//     for (let index = 0; index < anchors.length; index++) {
+//         const song = anchors[index].href;
+//         if (song.endsWith(".mp3")) {
+//             console.log(song)
+//             // songs.push(song);
+//             // songs.push(decodeURI(song).split(`${folder}\\`)[1]);
+//             currentSong.url.push(song);
+//             currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
+//         }
+//     }
+//     // for (const song of allSongs) {
+//     //     currentSong.url.push(song);
+//     //     currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
+//     // }
+//     console.log(currentSong.url[0])
+//     // return songs;
+// }
 
-//play a song
+//create new song Audio
 function playSong(songUrl) {
-    if (currentSong instanceof Audio) {
-        currentSong.pause();
+    if (currentSong.song instanceof Audio) {
+        currentSong.song.pause();
     }
-    currentSong = new Audio(songUrl);
+    currentSong.song = new Audio(songUrl);
 }
 
 function convertToMinutesFromSeconds(seconds) {
@@ -42,61 +68,59 @@ function convertToMinutesFromSeconds(seconds) {
 }
 
 //get playlists
-async function getPlaylists(url) {
-    let a = await fetch(url);
-    let response = await a.text();
-    let div = document.createElement("div");
-    div.innerHTML = response;
-    let playlists = [];
-    let anchors = div.getElementsByTagName("a");
-    for (let index = 0; index < anchors.length; index++) {
-        const folder = decodeURI(anchors[index].href);
-        let folderArr = folder.split('/');
-        if (folderArr.length > 4) {
-
-            playlists.push(folderArr[3].replace("\\songs\\", "").replace("\\", ""));
-        }
-    }
-    return playlists;
-}
+// async function getPlaylists(url) {
+//     let a = await fetch(url);
+//     let response = await a.text();
+//     let div = document.createElement("div");
+//     div.innerHTML = response;
+//     let playlists = [];
+//     let anchors = div.getElementsByTagName("a");
+//     for (let index = 0; index < anchors.length; index++) {
+//         const folder = decodeURI(anchors[index].href);
+//         let folderArr = folder.split('/');
+//         if (folderArr.length > 4) {
+//             playlists.push(folderArr[3].replace("\\songs\\", "").replace("\\", ""));
+//         }
+//     }
+//     return playlists;
+// }
 
 //load playlists
-async function loadPlaylists(params) {
-    let folders = await getPlaylists("http://127.0.0.1:3000/songs/");
-    let container = document.querySelector(".playlists");
-    if (!(container.innerHTML === "")) {
-        container.innerHTML = "";
-    }
-    if (container.innerHTML === "") {
-        for (const folder of folders) {
-            container.innerHTML += `
-                <div class="pointer flex p2">
-                <img src="assets/circlePlay.svg" alt="playlist">
-                <p>${folder}</p>
-                </div>
-                `;
-        }
-    }
-    await loadSongsOfPlaylist(folders[0]);
-}
+// async function loadPlaylists(params) {
+//     let folders = await getPlaylists("/songs/");
+//     let container = document.querySelector(".playlists");
+//     if (!(container.innerHTML === "")) {
+//         container.innerHTML = "";
+//     }
+//     if (container.innerHTML === "") {
+//         for (const folder of folders) {
+//             container.innerHTML += `
+//                 <div class="pointer flex p2">
+//                 <img src="assets/circlePlay.svg" alt="playlist">
+//                 <p>${folder}</p>
+//                 </div>
+//                 `;
+//         }
+//     }
+//     await loadSongsOfPlaylist(folders[0]);
+// }
 
 //Load songs of a playlist
-//currently load the only playlist
 async function loadSongsOfPlaylist(folder) {
     count = 0;
-    let songs = await getSongs(folder);
+    await getSongs(folder);
     let container = document.querySelector(".container");
     if (!(container.innerHTML === "")) {
         container.innerHTML = "";
     }
     if (container.innerHTML === "") {
-        for (const song of songs) {
-            let currentSong = new Audio(`http://127.0.0.1:3000/songs/${folder}/${encodeURI(song)}`);
+        for (let i = 0; i < currentSong.url.length;i++) {
+            let Song = new Audio(currentSong.url[i]);
             let duration;
-            currentSong.addEventListener("loadedmetadata", () => {
-                duration = currentSong.duration;
+            Song.addEventListener("loadedmetadata", () => {
+                duration = Song.duration;
                 container.innerHTML += `
-                <div id="card${count++}" class="card" data-url="${currentSong.currentSrc}">
+                <div id="card${count++}" class="card" data-url="${Song.currentSrc}">
                 <div class="song">
                 <div class="image">
                 <img width="35" src="assets/vinyl-disk-retro-style/35d49684-c1f8-48e9-8ba0-7951bc7e78b8.jpg" alt="disk">
@@ -104,10 +128,10 @@ async function loadSongsOfPlaylist(folder) {
                         </div>
                         <div class="title">
                         <p>
-                        ${song.split("-")[0]}
+                        ${currentSong.title[i].split("-")[0]}
                         </p>
                         <p>
-                            ${song.split("-")[1].replace(".mp3", "")}
+                            ${currentSong.title[i].split("-")[1].replace(".mp3", "")}
                         </p>
                         </div>
                     </div>
@@ -163,11 +187,11 @@ async function loadSong(card) {
         //change volume to prev volume
         if (oldVolume) {
             let volume = document.querySelector("#volume");
-            currentSong.volume = oldVolume;
+            currentSong.song.volume = oldVolume;
             volume.value = oldVolume * 100;
         }
-        currentSong.volume = document.querySelector("#volume").value / 100;
-        currentSong.addEventListener("timeupdate", (e) => {
+        currentSong.song.volume = document.querySelector("#volume").value / 100;
+        currentSong.song.addEventListener("timeupdate", (e) => {
             let song = e.target;
             let circle = document.querySelector(".circle");
             let time = document.querySelector(".songTime").children[0];
@@ -181,22 +205,22 @@ async function loadSong(card) {
         document.querySelector(".volume").querySelector("img").addEventListener("click", (e) => {
             if (e.target.src.includes("volume")) {
                 e.target.src = "assets/mute.svg";
-                currentSong.volume = 0;
+                currentSong.song.volume = 0;
                 document.querySelector("#volume").value = 0;
-                oldVolume = currentSong.volume;
+                oldVolume = currentSong.song.volume;
             }
             else if (e.target.src.includes("mute")) {
                 e.target.src = "assets/volume.svg";
-                currentSong.volume = .25;
+                currentSong.song.volume = .25;
                 document.querySelector("#volume").value = 25;
-                oldVolume = currentSong.volume;
+                oldVolume = currentSong.song.volume;
             }
         })
         document.querySelector("#volume").addEventListener("click", () => {
             let volume = document.querySelector("#volume");
-            currentSong.volume = (volume.value / 100);
-            oldVolume = currentSong.volume;
-            if (currentSong.volume <= 0) {
+            currentSong.song.volume = (volume.value / 100);
+            oldVolume = currentSong.song.volume;
+            if (currentSong.song.volume <= 0) {
                 document.querySelector(".volume").querySelector("img").src = "assets/mute.svg";
                 console.log(document.querySelector(".volume").querySelector("img"))
             }
@@ -204,17 +228,17 @@ async function loadSong(card) {
                 document.querySelector(".volume").querySelector("img").src = "assets/volume.svg";
                 console.log(document.querySelector(".volume").querySelector("img"))
             }
-            console.log(currentSong.volume)
+            console.log(currentSong.song.volume)
         })
         document.querySelector(".seekBar").addEventListener("click", (e) => {
             if (e.target.classList.contains("seekBar")) {
                 let percentage = ((e.offsetX / 259) * 100).toFixed(2);
                 let circle = document.querySelector(".circle");
                 let time = document.querySelector(".songTime").children[0];
-                let currentTime = ((percentage / 100) * currentSong.duration);
+                let currentTime = ((percentage / 100) * currentSong.song.duration);
                 circle.style.left = `${percentage}%`;
-                currentSong.currentTime = currentTime;
-                time.textContent = `${convertToMinutesFromSeconds(currentSong.currentTime)}`;
+                currentSong.song.currentTime = currentTime;
+                time.textContent = `${convertToMinutesFromSeconds(currentSong.song.currentTime)}`;
             }
         })
         //add event listener to play button to play it
@@ -223,13 +247,13 @@ async function loadSong(card) {
                 e.target.src = "assets/pause.svg";
                 e.target.alt = "pause";
                 e.target.classList = "pause";
-                currentSong.play();
+                currentSong.song.play();
             }
             else if (e.target.src.endsWith("pause.svg")) {
                 e.target.src = "assets/play.svg";
                 e.target.alt = "play";
                 e.target.classList = "play";
-                currentSong.pause();
+                currentSong.song.pause();
             }
             else if (e.target.src.endsWith("prev.svg")) {
                 if (parseInt(card.id.replace("card", "")) > 0) {
