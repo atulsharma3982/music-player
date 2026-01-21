@@ -2,146 +2,146 @@
 let playlists = {
     "allSongs": [
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
+            "url": "/songs/All%20Songs/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
             "songName": "I Think They Call This Love (Cover)",
             "author": "Matthew Ifield"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
+            "url": "/songs/All%20Songs/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
             "songName": "Paro UNPLG'd",
             "author": "Aditya Rikhari"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Gigi%20Perez%20-%20Sailor%20Song.mp3",
+            "url": "/songs/All%20Songs/Gigi%20Perez%20-%20Sailor%20Song.mp3",
             "songName": "Gigi Perez",
             "author": "Sailor Song"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
+            "url": "/songs/All%20Songs/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
             "songName": "line without a hook by ricky montgomery cover",
             "author": "Sam Beniwick"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Man%20Chala%20-%20Saahel.mp3",
+            "url": "/songs/All%20Songs/Man%20Chala%20-%20Saahel.mp3",
             "songName": "Man Chala",
             "author": "Saahel"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Those%20Eyes%20-%20New%20West.mp3",
+            "url": "/songs/All%20Songs/Those%20Eyes%20-%20New%20West.mp3",
             "songName": "Those Eyes",
             "author": "New West"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
+            "url": "/songs/All%20Songs/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
             "songName": "Tere Binaa",
             "author": "Mustafa Zahid"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Ratiyaan%20-%20Hansika%20Pareek.mp3",
+            "url": "/songs/All%20Songs/Ratiyaan%20-%20Hansika%20Pareek.mp3",
             "songName": "Ratiyaan",
             "author": "Hansika Pareek"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
+            "url": "/songs/All%20Songs/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
             "songName": "until i found you cover",
             "author": "Sam Beniwick"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
+            "url": "/songs/All%20Songs/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
             "songName": "Unko Bhi Humse Mohobat Ho (Cover)",
             "author": "Mausqui"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
+            "url": "/songs/All%20Songs/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
             "songName": "Abdul Hannan & Rovalio",
             "author": "Iraaday"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
+            "url": "/songs/All%20Songs/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
             "songName": "Arz Kiya Hai",
             "author": "Anuv Jain"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "url": "/songs/All%20Songs/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
             "songName": "Dekha hi nahi (cover)",
             "author": "Niriksha Sahu"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/All%20Songs/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "url": "/songs/All%20Songs/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
             "songName": "Dooron dooron (cover)",
             "author": "Niriksha Sahu"
         }
     ],
     "English": [
         {
-            "url": "http://127.0.0.1:3000/songs/English/Gigi%20Perez%20-%20Sailor%20Song.mp3",
+            "url": "/songs/English/Gigi%20Perez%20-%20Sailor%20Song.mp3",
             "songName": "Gigi Perez",
             "author": "Sailor Song"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/English/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
+            "url": "/songs/English/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
             "songName": "I Think They Call This Love (Cover)",
             "author": "Matthew Ifield"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/English/Those%20Eyes%20-%20New%20West.mp3",
+            "url": "/songs/English/Those%20Eyes%20-%20New%20West.mp3",
             "songName": "Those Eyes",
             "author": "New West"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/English/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
+            "url": "/songs/English/until%20i%20found%20you%20cover%20-%20Sam%20Beniwick.mp3",
             "songName": "until i found you cover",
             "author": "Sam Beniwick"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/English/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
+            "url": "/songs/English/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
             "songName": "line without a hook by ricky montgomery cover",
             "author": "Sam Beniwick"
         }
     ],
     "Hindi": [
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
+            "url": "/songs/Hindi/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
             "songName": "Arz Kiya Hai",
             "author": "Anuv Jain"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
+            "url": "/songs/Hindi/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
             "songName": "Abdul Hannan & Rovalio",
             "author": "Iraaday"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "url": "/songs/Hindi/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
             "songName": "Dekha hi nahi (cover)",
             "author": "Niriksha Sahu"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
+            "url": "/songs/Hindi/Dooron%20dooron%20(cover)%20-%20Niriksha%20Sahu.mp3",
             "songName": "Dooron dooron (cover)",
             "author": "Niriksha Sahu"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
+            "url": "/songs/Hindi/Paro%20UNPLG'd%20-%20Aditya%20Rikhari.mp3",
             "songName": "Paro UNPLG'd",
             "author": "Aditya Rikhari"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Man%20Chala%20-%20Saahel.mp3",
+            "url": "/songs/Hindi/Man%20Chala%20-%20Saahel.mp3",
             "songName": "Man Chala",
             "author": "Saahel"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Ratiyaan%20-%20Hansika%20Pareek.mp3",
+            "url": "/songs/Hindi/Ratiyaan%20-%20Hansika%20Pareek.mp3",
             "songName": "Ratiyaan",
             "author": "Hansika Pareek"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
+            "url": "/songs/Hindi/Unko%20Bhi%20Humse%20Mohobat%20Ho%20(Cover)%20-%20Mausqui.mp3",
             "songName": "Unko Bhi Humse Mohobat Ho (Cover)",
             "author": "Mausqui"
         },
         {
-            "url": "http://127.0.0.1:3000/songs/Hindi/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
+            "url": "/songs/Hindi/Tere%20Binaa%20-%20Mustafa%20Zahid.mp3",
             "songName": "Tere Binaa",
             "author": "Mustafa Zahid"
         }
