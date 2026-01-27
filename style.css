@@ -28,6 +28,7 @@ body{
     border-right: 1px solid var(--division);
     position: absolute;
     left: 0;
+    z-index: 10;
     transition: all 200ms;
 }
 .sideBar .division{
@@ -50,7 +51,7 @@ body{
 }
 
 .mainScreen{
-    width: 79vw;
+    width: 80vw;
     height: 100%;
     position: absolute;
     right: 0;
@@ -64,7 +65,7 @@ body{
 .header{
     background-color: var(--mainBgColor);
     width: 100%;
-    height: 75px;
+    height: 74px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -256,4 +257,10 @@ body{
 
 .controls img{
     cursor: pointer;
+}
+
+@media only screen and (max-width: 900px){
+    .mainScreen{
+        width: 100vw;
+    }
 }

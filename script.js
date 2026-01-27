@@ -354,18 +354,19 @@ async function loadSong(card) {
             }
         })
         document.querySelector("#volume").addEventListener("click", () => {
-            let volume = document.querySelector("#volume");
-            currentSong.song.volume = (volume.value / 100);
+            let songVolume = document.querySelector("#volume");
+            currentSong.song.volume = (songVolume.value / 100);
+            console.log(currentSong.song.volume)
             oldVolume = currentSong.song.volume;
             if (currentSong.song.volume <= 0) {
                 document.querySelector(".volume").querySelector("img").src = "assets/mute.svg";
-                console.log(document.querySelector(".volume").querySelector("img"))
+                // console.log(document.querySelector(".volume").querySelector("img"))
             }
             else {
                 document.querySelector(".volume").querySelector("img").src = "assets/volume.svg";
-                console.log(document.querySelector(".volume").querySelector("img"))
+                // console.log(document.querySelector(".volume").querySelector("img"))
             }
-            console.log(currentSong.song.volume)
+            // console.log(currentSong.song.volume)
         })
         document.querySelector(".seekBar").addEventListener("click", (e) => {
             if (e.target.classList.contains("seekBar")) {
@@ -437,17 +438,19 @@ async function main(params) {
     })
     //add event listener to playlists to load songs
     document.querySelector(".favourite").addEventListener("click", loadSongsOfPlaylist);
-
+    let mainScreenWidth;
     function hamburgurDisappear() {
         document.querySelector(".sideBar").style.left = "-100%";
+        mainScreenWidth = document.querySelector(".mainScreen").style.width;
         document.querySelector(".mainScreen").style.width = "100vw";
     }
     function hamburgurAppear() {
         document.querySelector(".sideBar").style.left = "0%";
-        document.querySelector(".mainScreen").style.width = "79vw";
+        console.log(mainScreenWidth)
+        document.querySelector(".mainScreen").style.width = mainScreenWidth;
     }
-    document.querySelector(".menuLogo").addEventListener("click", hamburgurDisappear);
-    document.querySelector(".logo").addEventListener("click", hamburgurAppear);
+    document.querySelector(".sideBar").querySelector(".logo").addEventListener("click", hamburgurDisappear);
+    document.querySelector(".mainScreen").querySelector(".logo").addEventListener("click", hamburgurAppear);
 }
 
 main();
