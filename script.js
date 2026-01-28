@@ -296,6 +296,9 @@ async function loadSong(card) {
     currentSongCard.addEventListener("loadedmetadata", () => {
         container.innerHTML = `
             <div class="currentSong" data-url="${card.dataset.url}">
+                <div class="songChange">
+                    <img src="assets/next.svg" alt="">
+                </div>
                 <div class="img">
                     <img width="200" src="assets/vinyl-disk-retro-style/35d49684-c1f8-48e9-8ba0-7951bc7e78b8.jpg" alt="disk">
                 </div>
@@ -408,6 +411,11 @@ async function loadSong(card) {
                 }
             }
         })
+        function showContainer() {
+            console.log("clicked")
+            document.querySelector(".left").style.left = "0%";
+        }
+        document.querySelector(".songChange").querySelector("img").addEventListener("click", showContainer);
         if (autoPlay) {
             document.querySelector(".play").click();
         }
@@ -449,8 +457,12 @@ async function main(params) {
         console.log(mainScreenWidth)
         document.querySelector(".mainScreen").style.width = mainScreenWidth;
     }
+    function hideContainer() {
+        document.querySelector(".left").style.left = "-100%";
+    }
     document.querySelector(".sideBar").querySelector(".logo").addEventListener("click", hamburgurDisappear);
     document.querySelector(".mainScreen").querySelector(".logo").addEventListener("click", hamburgurAppear);
+    document.querySelector(".containerHeading").querySelector("img").addEventListener("click", hideContainer);
 }
 
 main();

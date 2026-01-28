@@ -22,6 +22,7 @@ body{
 }
 
 .sideBar{
+    min-width: 220px;
     width: 20vw;
     height: 100vh;
     background-color: var(--mainBgColor);
@@ -116,7 +117,12 @@ body{
 }
 
 .containerHeading{
-    padding: 10px 0;
+    padding: 10px 5px;
+    display: flex;
+    justify-content: space-between;
+}
+.containerHeading img{
+    cursor: pointer;
 }
 
 .container{
@@ -262,5 +268,26 @@ body{
 @media only screen and (max-width: 900px){
     .mainScreen{
         width: 100vw;
+    }
+}
+
+
+@media only screen and (max-width: 426px){
+    .body{
+        position: relative;
+    }
+    .left{
+        position: absolute;
+        width: 85vw;
+        z-index: 5;
+        border: 1px solid var(--division);
+    }
+    .right{
+        position: absolute;
+        width: 95vw;
+    }
+    .right .songChange img{
+        left: -38vw;
+        position: relative;
     }
 }
