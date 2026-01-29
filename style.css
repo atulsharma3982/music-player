@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root{
+    --miniPlayerBgColor: #11121b;
     --accentColor : #ffeddb;
     --bgColor : #292d50;
     --division : #565656;
@@ -277,17 +278,27 @@ body{
         position: relative;
     }
     .left{
-        position: absolute;
+        /* position: absolute;
         width: 85vw;
         z-index: 5;
-        border: 1px solid var(--division);
+        border: 1px solid var(--division); */
+        position: absolute;
+        width: 100vw;
+        z-index: 5;
+        padding: 0;
+        height: calc(90vh - 90px);
     }
     .right{
         position: absolute;
-        width: 95vw;
+        width: 100vw;
+        height: calc(100vh - 74px);
     }
     .right .songChange img{
         left: -38vw;
         position: relative;
+    }
+
+    .songContainer{
+        padding: 16px 36px;
     }
 }
