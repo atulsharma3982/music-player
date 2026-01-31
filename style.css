@@ -1,29 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-:root{
+:root {
     --miniPlayerBgColor: #11121b;
-    --accentColor : #ffeddb;
-    --bgColor : #292d50;
-    --division : #565656;
+    --accentColor: #ffeddb;
+    --bgColor: #292d50;
+    --division: #565656;
     --mainBgColor: #191b28;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: "Montserrat", sans-serif;
 }
 
-body{
+body {
     background-color: var(--bgColor);
     color: var(--accentColor);
     display: flex;
 }
 
-.sideBar{
-    min-width: 220px;
+.sideBar {
+    min-width: 200px;
     width: 20vw;
     height: 100vh;
     background-color: var(--mainBgColor);
@@ -33,26 +33,27 @@ body{
     z-index: 10;
     transition: all 200ms;
 }
-.sideBar .division{
+
+.sideBar .division {
     width: 100%;
     /* margin: auto; */
     margin: 16px 0;
     border: 1px solid var(--division);
 }
 
-.sideBar h3{
+.sideBar h3 {
     margin: 8px 0;
 }
 
-.sideBar p{
+.sideBar p {
     font-size: 18px;
 }
 
-.menu .favourite{
+.menu .favourite {
     cursor: pointer;
 }
 
-.mainScreen{
+.mainScreen {
     width: 80vw;
     height: 100%;
     position: absolute;
@@ -60,11 +61,11 @@ body{
     transition: all 200ms;
 }
 
-.body{
+.body {
     display: flex;
 }
 
-.header{
+.header {
     background-color: var(--mainBgColor);
     width: 100%;
     height: 74px;
@@ -75,19 +76,19 @@ body{
     /* margin: 0 16px; */
 }
 
-.logo{
+.logo {
     display: flex;
     gap: 8px;
     align-items: center;
-    font-family: "Noto Serif",sans-serif;
+    font-family: "Noto Serif", sans-serif;
     height: 50px;
 }
 
-.logo > img{
+.logo>img {
     width: 30px;
 }
 
-.signup{
+.signup {
     width: 78px;
     height: 38px;
     background: none;
@@ -98,7 +99,7 @@ body{
     cursor: pointer;
 }
 
-.login{
+.login {
     width: 78px;
     height: 38px;
     border: 2px solid var(--accentColor);
@@ -109,7 +110,7 @@ body{
     cursor: pointer;
 }
 
-.left{
+.left {
     background-color: var(--mainBgColor);
     width: 60vw;
     width: calc(100% - 340px);
@@ -117,22 +118,23 @@ body{
     margin-right: 0;
 }
 
-.containerHeading{
+.containerHeading {
     padding: 10px 5px;
     display: flex;
     justify-content: space-between;
 }
-.containerHeading img{
+
+.containerHeading img {
     cursor: pointer;
 }
 
-.container{
+.container {
     height: 90%;
     width: 100%;
     overflow-y: auto;
 }
 
-.card{
+.card {
     width: 100%;
     height: 68px;
     display: flex;
@@ -142,42 +144,49 @@ body{
     transition: all 500ms;
 }
 
-.card .song{
+.card .song {
     display: flex;
     gap: 10px;
     align-items: center;
     width: 45%;
 }
-.card .song p:first-child,.info p:first-child{
+
+.card .song p:first-child,
+.info p:first-child {
     font-weight: 600;
 }
 
-.card .song .title{
-    flex: 1;              /* take remaining space */
-    min-width: 0;         /* REQUIRED for ellipsis in flexbox */
+.card .song .title,
+.miniPlayer .song:first-child .title {
+    flex: 1;
+    /* take remaining space */
+    min-width: 0;
+    /* REQUIRED for ellipsis in flexbox */
 }
 
-.title p,.info p{
+.title p,
+.info p,
+.miniPlayer .song:first-child .title p {
     margin: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
-.card:hover{
+.card:hover {
     background-color: #25283b;
     border-radius: 4px;
     cursor: pointer;
 }
 
-.right{
+.right {
     background-color: var(--mainBgColor);
     width: 310px;
     height: calc(100vh - 90px);
-    
+
 }
 
-.currentSong{
+.currentSong {
     width: 100%;
     min-height: 500px;
     display: flex;
@@ -186,12 +195,12 @@ body{
     gap: 12px;
 }
 
-.info{
+.info {
     width: 100%;
     padding: 0 8px;
 }
 
-.volume{
+.volume {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -200,32 +209,32 @@ body{
     margin-bottom: 8px;
 }
 
-.volume input{
-    height:4px;
+.volume input {
+    height: 4px;
 }
 
-#volume{
-    appearance:none;
-    height:4px;
-    border-radius:10px;
-    background:#ddd;
+#volume {
+    appearance: none;
+    height: 4px;
+    border-radius: 10px;
+    background: #ddd;
 }
 
 /* Chrome / Edge / Safari */
-#volume::-webkit-slider-thumb{
-    appearance:none;
-    width:12px;
-    height:12px;
+#volume::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
     transition: all 200ms;
-    border-radius:50%;
-    background:#6366f1;
-    border:1px solid #fff;
-    box-shadow:0 2px 6px rgba(0,0,0,.2);
-    cursor:pointer;
+    border-radius: 50%;
+    background: #6366f1;
+    border: 1px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    cursor: pointer;
 }
 
 
-.seekBar{
+.seekBar {
     width: 100%;
     margin: 0px auto;
     height: 4px;
@@ -235,7 +244,7 @@ body{
     position: relative;
 }
 
-.seekBar .circle{
+.seekBar .circle {
     position: absolute;
     width: 12px;
     height: 12px;
@@ -246,38 +255,43 @@ body{
     transition: all 200ms;
 }
 
-.songTime{
+.songTime {
     width: 100%;
     display: flex;
     justify-content: space-between;
 }
 
-.controls{
+.controls {
     display: flex;
     justify-content: center;
     gap: 12px;
     width: 100%;
     padding: 8px;
     border: 1px solid var(--division);
-    border-radius: 4px;
+    border-radius: 16px;
 }
 
-.controls img{
+.controls img {
     cursor: pointer;
 }
 
-@media only screen and (max-width: 900px){
-    .mainScreen{
+.miniPlayer {
+    display: none;
+}
+
+@media only screen and (max-width: 900px) {
+    .mainScreen {
         width: 100vw;
     }
 }
 
 
-@media only screen and (max-width: 426px){
-    .body{
+@media only screen and (max-width: 500px) {
+    .body {
         position: relative;
     }
-    .left{
+
+    .left {
         /* position: absolute;
         width: 85vw;
         z-index: 5;
@@ -286,19 +300,101 @@ body{
         width: 100vw;
         z-index: 5;
         padding: 0;
-        height: calc(90vh - 90px);
+        height: calc(100vh - 74px);
     }
-    .right{
+
+    .right {
         position: absolute;
         width: 100vw;
         height: calc(100vh - 74px);
     }
-    .right .songChange img{
+
+    .right .songChange img {
         left: -38vw;
         position: relative;
     }
 
-    .songContainer{
-        padding: 16px 36px;
+    .songContainer .currentSong{
+        /* padding: 16px 36px; */
+        margin: auto;
+        width: 80vw;
+    }
+
+    .container {
+        height: 75%;
+    }
+
+    .miniPlayer {
+        height: 15%;
+        background-color: var(--miniPlayerBgColor);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+    }
+
+    .miniPlayer .song {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .miniPlayer .song .info {
+        display: flex;
+        gap: 8px;
+        width: 60%;
+    }
+
+    .miniPlayer .song:first-child img {
+        width: 52px;
+    }
+
+    .miniPlayer .song:first-child .title {
+        font-size: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .miniPlayer .song:first-child .title .songName {
+        font-weight: 600;
+    }
+    /* .miniPlayer .song:first-child .title .author {
+        opacity: 0.88;
+    } */
+
+    .miniPlayer .controls {
+        width: 25%;
+        gap: 8px;
+        border: none;
+    }
+
+    .miniPlayer .song .controls img {
+        width: 36px;
+    }
+
+    .miniPlayer .song .controls .prev,
+    .miniPlayer .song .controls .next {
+        width: 28px;
+    }
+
+    .miniPlayer .seekbar {
+        cursor: pointer;
+        width: 100%;
+        height: 5px;
+        background-color: var(--accentColor);
+        position: absolute;
+        bottom: 0;
+        border-radius: 4px;
+    }
+
+    .miniPlayer .seekbar .circle {
+        position: absolute;
+        left: 0%;
+        width: 12px;
+        height: 12px;
+        background-color: var(--accentColor);
+        border-radius: 50%;
+        transform: translateY(-30%) translateX(-50%);
+        transition: all 200ms;
     }
 }

@@ -32,7 +32,7 @@
     gap: 8px;
 }
 
-@media only screen and (max-width: 426px){
+@media only screen and (max-width: 500px){
     .br1{
         border-radius: 0;
     }
