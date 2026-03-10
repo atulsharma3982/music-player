@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
-    --miniPlayerBgColor: #11121b;
+    --miniPlayerBgColor: #0a0a0f;
     --accentColor: #ffeddb;
     --bgColor: #292d50;
     --division: #565656;
@@ -287,6 +287,10 @@ body {
 
 
 @media only screen and (max-width: 500px) {
+    body{
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
     .body {
         position: relative;
     }
@@ -300,7 +304,7 @@ body {
         width: 100vw;
         z-index: 5;
         padding: 0;
-        height: calc(100vh - 74px);
+        height: calc(100dvh - 74px);
     }
 
     .right {
@@ -330,7 +334,9 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        position: relative;
+        position: absolute;
+        width: 100dvw;
+        left: 0;
     }
 
     .miniPlayer .song {

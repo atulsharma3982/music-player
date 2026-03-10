@@ -13,8 +13,8 @@ let playlists = {
         },
         {
             "url": "/songs/All%20Songs/Gigi%20Perez%20-%20Sailor%20Song.mp3",
-            "songName": "Gigi Perez",
-            "author": "Sailor Song"
+            "songName": "Sailor Song",
+            "author": "Gigi Perez"
         },
         {
             "url": "/songs/All%20Songs/line%20without%20a%20hook%20by%20ricky%20montgomery%20cover%20-%20Sam%20Beniwick.mp3",
@@ -53,8 +53,8 @@ let playlists = {
         },
         {
             "url": "/songs/All%20Songs/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
-            "songName": "Abdul Hannan & Rovalio",
-            "author": "Iraaday"
+            "songName": "Iraaday",
+            "author": "Abdul Hannan & Rovalio"
         },
         {
             "url": "/songs/All%20Songs/Arz%20Kiya%20Hai%20-%20Anuv%20Jain.mp3",
@@ -75,8 +75,8 @@ let playlists = {
     "English": [
         {
             "url": "/songs/English/Gigi%20Perez%20-%20Sailor%20Song.mp3",
-            "songName": "Gigi Perez",
-            "author": "Sailor Song"
+            "songName": "Sailor Song",
+            "author": "Gigi Perez"
         },
         {
             "url": "/songs/English/I%20Think%20They%20Call%20This%20Love%20(Cover)%20-%20Matthew%20Ifield.mp3",
@@ -107,8 +107,8 @@ let playlists = {
         },
         {
             "url": "/songs/Hindi/Abdul%20Hannan%20&%20Rovalio%20-%20Iraaday.mp3",
-            "songName": "Abdul Hannan & Rovalio",
-            "author": "Iraaday"
+            "songName": "Iraaday",
+            "author": "Abdul Hannan & Rovalio"
         },
         {
             "url": "/songs/Hindi/Dekha%20hi%20nahi%20(cover)%20-%20Niriksha%20Sahu.mp3",
@@ -160,31 +160,6 @@ let currentSong = {
 let autoPlay = false;
 let oldVolume;
 let count;
-// //Get all the song names of a folder in an array
-// async function getSongs(folder) {
-    // let a = await fetch(`/songs/${folder}`);
-    // let response = await a.text();
-    // let div = document.createElement("div");
-    // div.innerHTML = response;
-    // // let songs = [];
-    // let anchors = div.getElementsByTagName("a");
-    // for (let index = 0; index < anchors.length; index++) {
-    //     const song = anchors[index].href;
-    //     if (song.endsWith(".mp3")) {
-    //         console.log(song)
-    //         // songs.push(song);
-    //         // songs.push(decodeURI(song).split(`${folder}\\`)[1]);
-    //         currentSong.url.push(song);
-    //         currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
-    //     }
-    // }
-    // // for (const song of allSongs) {
-    // //     currentSong.url.push(song);
-    // //     currentSong.title.push(decodeURI(song).split(`${folder}\\`)[1]);
-    // // }
-    // console.log(currentSong.url[0])
-    // // return songs;
-// }
 
 //create new song Audio
 function playSong(songUrl) {
@@ -208,47 +183,10 @@ function convertToMinutesFromSeconds(seconds) {
     return final;
 }
 
-//get playlists
-// async function getPlaylists(url) {
-//     let a = await fetch(url);
-//     let response = await a.text();
-//     let div = document.createElement("div");
-//     div.innerHTML = response;
-//     let playlists = [];
-//     let anchors = div.getElementsByTagName("a");
-//     for (let index = 0; index < anchors.length; index++) {
-//         const folder = decodeURI(anchors[index].href);
-//         let folderArr = folder.split('/');
-//         if (folderArr.length > 4) {
-//             playlists.push(folderArr[3].replace("\\songs\\", "").replace("\\", ""));
-//         }
-//     }
-//     return playlists;
-// }
-
-//load playlists
-// async function loadPlaylists(params) {
-//     let folders = await getPlaylists("/songs/");
-//     let container = document.querySelector(".playlists");
-//     if (!(container.innerHTML === "")) {
-//         container.innerHTML = "";
-//     }
-//     if (container.innerHTML === "") {
-//         for (const folder of folders) {
-//             container.innerHTML += `
-//                 <div class="pointer flex p2">
-//                 <img src="assets/circlePlay.svg" alt="playlist">
-//                 <p>${folder}</p>
-//                 </div>
-//                 `;
-//         }
-//     }
-//     await loadSongsOfPlaylist(folders[0]);
-// }
 
 //Load songs of a playlist
 async function loadSongsOfPlaylist(folder="allSongs") {
-    count = 0;
+    // count = 0;
     // await getSongs(folder);
     let container = document.querySelector(".container");
     if (!(container.innerHTML === "")) {
@@ -261,7 +199,7 @@ async function loadSongsOfPlaylist(folder="allSongs") {
             Song.addEventListener("loadedmetadata", () => {
                 duration = Song.duration;
                 container.innerHTML += `
-                <div id="${count++}" class="card" data-url="${Song.currentSrc}">
+                <div id="${i}" class="card" data-url="${Song.currentSrc}">
                 <div class="song">
                 <div class="image">
                 <img width="35" src="assets/vinyl-disk-retro-style/35d49684-c1f8-48e9-8ba0-7951bc7e78b8.jpg" alt="disk">
