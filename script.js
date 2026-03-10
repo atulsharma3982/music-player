@@ -186,8 +186,7 @@ function convertToMinutesFromSeconds(seconds) {
 
 //Load songs of a playlist
 async function loadSongsOfPlaylist(folder="allSongs") {
-    // count = 0;
-    // await getSongs(folder);
+    count = playlists[folder].length;
     let container = document.querySelector(".container");
     if (!(container.innerHTML === "")) {
         container.innerHTML = "";
